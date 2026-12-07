@@ -1,0 +1,200 @@
+{
+  "portal": "PolyGrid",
+  "exportedAt": "2026-12-07T21:12:15.494Z",
+  "instruments": [
+    {
+      "instanceId": "inst-juno-106-5lvx9",
+      "instrumentId": "wavestate-vec",
+      "armed": true,
+      "muted": false,
+      "hold": false,
+      "gain": 0.85,
+      "transpose": 0,
+      "midiChannel": 0,
+      "overrides": {
+        "cutoffHz": 3100,
+        "resonance": 2.2,
+        "attack": 0.18,
+        "decay": 0.8,
+        "sustain": 0.85,
+        "release": 1.2,
+        "detuneCents": 20,
+        "subMix": 0.25
+      },
+      "windowOpen": false,
+      "pinned": true,
+      "minimized": false,
+      "x": 96,
+      "y": 120,
+      "zIndex": 57
+    },
+    {
+      "instanceId": "inst-rhodes-mk8-g8ttk",
+      "instrumentId": "rhodes-mk8",
+      "armed": true,
+      "muted": false,
+      "hold": false,
+      "gain": 0.85,
+      "transpose": 0,
+      "midiChannel": 0,
+      "overrides": {
+        "cutoffHz": 3200,
+        "resonance": 1.2,
+        "attack": 0.004,
+        "decay": 0.85,
+        "sustain": 0.32,
+        "release": 0.48,
+        "detuneCents": 3,
+        "subMix": 0.1
+      },
+      "windowOpen": false,
+      "pinned": true,
+      "minimized": false,
+      "x": 138,
+      "y": 156,
+      "zIndex": 56
+    },
+    {
+      "instanceId": "inst-volcano-909-jld8y",
+      "instrumentId": "ob-xa-brass",
+      "armed": true,
+      "muted": false,
+      "hold": false,
+      "gain": 0.85,
+      "transpose": 0,
+      "midiChannel": 0,
+      "overrides": {
+        "cutoffHz": 2900,
+        "resonance": 2.8,
+        "attack": 0.045,
+        "decay": 0.4,
+        "sustain": 0.82,
+        "release": 0.6,
+        "detuneCents": 24,
+        "subMix": 0.3
+      },
+      "windowOpen": false,
+      "pinned": true,
+      "minimized": false,
+      "x": 180,
+      "y": 192,
+      "zIndex": 54
+    },
+    {
+      "instanceId": "inst-steinway-d-l23kn",
+      "instrumentId": "volcano-909",
+      "armed": true,
+      "muted": false,
+      "hold": false,
+      "gain": 0.85,
+      "transpose": 0,
+      "midiChannel": 0,
+      "overrides": {
+        "cutoffHz": 4800,
+        "resonance": 1.5,
+        "attack": 0.002,
+        "decay": 0.24,
+        "sustain": 0.05,
+        "release": 0.18,
+        "detuneCents": 0,
+        "subMix": 0.5
+      },
+      "windowOpen": false,
+      "pinned": true,
+      "minimized": false,
+      "x": 222,
+      "y": 228,
+      "zIndex": 55
+    }
+  ],
+  "routing": {
+    "topology": "parallel-split",
+    "parallelBusMix": 0.72,
+    "fxChain": [
+      {
+        "instanceId": "bbd-chorus-89udle",
+        "pluginId": "bbd-chorus",
+        "bypassed": false,
+        "bus": "main",
+        "mix": 0.68,
+        "params": {
+          "rate": 0.55,
+          "depth": 5.4,
+          "spread": 0.9
+        }
+      },
+      {
+        "instanceId": "tape-sat-6jlcuc",
+        "pluginId": "tape-sat",
+        "bypassed": false,
+        "bus": "main",
+        "mix": 0.45,
+        "params": {
+          "drive": 5.5,
+          "tone": 5800,
+          "output": 0.95
+        }
+      },
+      {
+        "instanceId": "tape-delay-be4hyg",
+        "pluginId": "tape-delay",
+        "bypassed": false,
+        "bus": "parallel",
+        "mix": 0.75,
+        "params": {
+          "timeMs": 375,
+          "feedback": 0.48,
+          "damping": 2800
+        }
+      },
+      {
+        "instanceId": "hall-reverb-exowbh",
+        "pluginId": "hall-reverb",
+        "bypassed": false,
+        "bus": "parallel",
+        "mix": 0.82,
+        "params": {
+          "decay": 3.2,
+          "predelay": 24,
+          "damping": 4200
+        }
+      }
+    ]
+  },
+  "modulation": {
+    "sources": {
+      "lfo1": {
+        "id": "lfo1",
+        "label": "LFO 1",
+        "rateHz": 0.45,
+        "shape": "sine",
+        "currentValue": 0.43827388534293804
+      },
+      "lfo2": {
+        "id": "lfo2",
+        "label": "LFO 2",
+        "rateHz": 1.6,
+        "shape": "triangle",
+        "currentValue": -0.5286400000014497
+      },
+      "env": {
+        "id": "env",
+        "label": "Audio Env",
+        "rateHz": 0,
+        "shape": "sine",
+        "currentValue": 0.2500000000000001
+      }
+    },
+    "routes": [
+      {
+        "id": "mod-init-1",
+        "source": "lfo1",
+        "targetNodeId": "instrument",
+        "targetParam": "cutoffHz",
+        "depth": 0.32,
+        "enabled": true
+      }
+    ]
+  },
+  "controllerProfile": "akai-apc-mini"
+}
