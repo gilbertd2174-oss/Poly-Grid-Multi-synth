@@ -1,1 +1,48 @@
+name: Build PolyGrid
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Prepare application entry
+        run: |
+          if [[ ! -f index.html && -f 'index(3).html' ]]; then
+            cp 'index(3).html' index.html
+          fi
+          if [[ ! -f index.html || ! -f src/main.tsx ]]; then
+            echo "::error::PolyGrid requires index.html and src/main.tsx. Include the full src folder in the repository."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: |
+          if [[ -f package-lock.json || -f npm-shrinkwrap.json ]]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Upload web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: PolyGrid-web
+          path: dist/
+          if-no-files-found: error
 
