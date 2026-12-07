@@ -1,0 +1,6 @@
+{
+  "name": "PolyGrid",
+  "description": "Desktop VST3 instrument and modular effects routing portal with 24 instrument nodes, 10 routable FX plugins, and real-time audio modulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
